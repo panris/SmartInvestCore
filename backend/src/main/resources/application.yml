@@ -1,0 +1,138 @@
+spring:
+  application:
+    name: smartinvest-core
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/smartinvest?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: sicuser
+    password: sicpassword
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: 2000ms
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    virtual-host: /
+    listener:
+      simple:
+        concurrency: 5
+        max-concurrency: 10
+        acknowledge-mode: manual
+
+# 服务配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+
+# AI服务配置
+ai-service:
+  url: http://localhost:8001
+  timeout: 60000
+
+# Tushare API 配置
+tushare:
+  token: YOUR_TUSHARE_TOKEN_HERE  # 请替换为实际的 Tushare Token
+  base-url: http://api.tushare.pro
+
+# 股票配置
+stock:
+  # 默认关注的股票列表
+  default-symbols:
+    - 000001.SZ  # 平安银行
+    - 600519.SH  # 贵州茅台
+    - 000858.SZ  # 五粮液
+  # 数据获取配置
+  data:
+    history-days: 365      # 历史数据天数
+    update-interval: 86400000  # 数据更新间隔(ms) - 每天
+  # 预测配置
+  prediction:
+    lstm-window: 60        # LSTM滑动窗口大小（天）
+    prophet-days: 30       # Prophet预测天数
+    confidence-threshold: 0.55  # 置信度阈值
+
+# 任务调度配置
+scheduler:
+  enabled: true
+  # 每个交易日 15:30 触发
+  data-fetch-cron: "0 30 15 * * MON-FRI"
+  # 每个交易日 16:00 触发分析
+  analysis-cron: "0 0 16 * * MON-FRI"
+
+# 通知配置
+notification:
+  wechat:
+    enabled: false
+    webhook-url: YOUR_WECHAT_WEBHOOK_URL
+  email:
+    enabled: false
+    host: smtp.gmail.com
+    port: 587
+    username: your-email@gmail.com
+    password: your-password
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.smartinvest: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/smartinvest.log
+    max-size: 100MB
+    max-history: 30
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Springdoc API 文档配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha

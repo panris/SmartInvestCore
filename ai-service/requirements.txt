@@ -1,0 +1,45 @@
+# FastAPI Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+python-multipart==0.0.6
+
+# Machine Learning - Deep Learning
+torch==2.2.0
+tensorflow==2.15.0
+
+# Machine Learning - Time Series
+prophet==1.1.5
+statsmodels==0.14.1
+
+# Data Processing
+numpy==1.26.3
+pandas==2.2.0
+scikit-learn==1.4.0
+
+# Technical Indicators
+ta-lib==0.4.28
+# Note: TA-Lib requires system library installation
+# Ubuntu/Debian: apt-get install ta-lib
+# MacOS: brew install ta-lib
+# Or use: pip install TA-Lib --use-pep517
+
+# Alternative if TA-Lib install fails:
+pandas-ta==0.3.14b0
+
+# Redis Cache
+redis==5.0.1
+
+# HTTP Client
+httpx==0.26.0
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2024.1
+
+# Logging
+loguru==0.7.2
+
+# Testing
+pytest==7.4.4
+pytest-asyncio==0.23.3

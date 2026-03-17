@@ -1,0 +1,113 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+mvnw
+mvnw.cmd
+
+# Spring Boot
+*.log
+logs/
+spring-boot-*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# PyTorch
+*.pth
+*.pt
+models/*.pth
+checkpoints/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database
+*.db
+*.sqlite3
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+*.dockerignore
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Compiled files
+*.com
+*.dll
+*.exe
+*.o
+*.so
+
+# Sensitive Data
+config/credentials.yml
+config/secrets.yml
+*.key
+*.pem
+*.crt
+
+# Data files
+data/
+*.csv
+*.xlsx
+*.json
+!schema.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tushare Token
+tushare_token.txt
